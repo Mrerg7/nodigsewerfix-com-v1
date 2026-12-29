@@ -1,11 +1,5 @@
 ---
-import { ACQUISITION_MAILTO, HERO_SRCSET, DOMAIN_ASKING_PRICE } from '../config/site';
-
-const formattedPrice = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-}).format(DOMAIN_ASKING_PRICE);
+import { ACQUISITION_MAILTO, HERO_SRCSET } from '../config/site';
 ---
 
 <header class="relative overflow-hidden bg-slate-900">
@@ -60,7 +54,7 @@ const formattedPrice = new Intl.NumberFormat('en-US', {
       </div>
 
       <p class="mt-5 text-sm text-white/70">
-        Asking <span class="text-white font-semibold">{formattedPrice} USD</span> &bull;
+        <span class="text-white font-semibold">Serious offers considered</span> &bull;
         <span class="whitespace-nowrap">Escrow-protected transfer</span> &bull;
         <span class="whitespace-nowrap">24–48h delivery</span>
       </p>

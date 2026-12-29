@@ -2,7 +2,7 @@ export const SITE = {
   name: 'nodigsewerfix.com',
   title: 'nodigsewerfix.com — Premium Domain for Sale | Trenchless Sewer',
   description:
-    'nodigsewerfix.com is for sale — the exact-match .com domain for trenchless sewer repair, CIPP pipe lining, and no-dig sewer fix. Asking $9,995.',
+    'nodigsewerfix.com is for sale — the exact-match .com domain for trenchless sewer repair, CIPP pipe lining, and no-dig sewer fix. Serious offers considered.',
   url: 'https://nodigsewerfix.com',
   /** Canonical root URL with trailing slash (matches trailingSlash: "always") */
   rootUrl: 'https://nodigsewerfix.com/',
@@ -31,16 +31,6 @@ export const HERO_SRCSET = '/images/hero-sewer-800.jpg 800w, /images/hero-sewer.
 /** Dedicated 1200×630 Open Graph / Twitter card image */
 export const OG_IMAGE = `${SITE.url}/images/og-image.jpg`;
 
-export const ACQUISITION_MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent('nodigsewerfix.com Domain Acquisition Inquiry')}&body=${encodeURIComponent('Hello,\n\nI am interested in acquiring nodigsewerfix.com.\n\nIntended use:\nBudget range:\n\nThank you.')}`;
-
-/** Listed asking price (USD) — shown on-page and in Product/Offer structured data */
-export const DOMAIN_ASKING_PRICE = 9995;
-
-export const DOMAIN_OFFER = {
-  price: DOMAIN_ASKING_PRICE.toFixed(2),
-  priceCurrency: 'USD',
-  availability: 'https://schema.org/InStock',
-  itemCondition: 'https://schema.org/NewCondition',
-} as const;
+export const ACQUISITION_MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent('Offer: nodigsewerfix.com')}&body=${encodeURIComponent('Hello,\n\nI am interested in acquiring nodigsewerfix.com.\n\nIntended use:\nBudget range:\n\nThank you.')}`;
 
 export const DISCLAIMER_DATE = 'July 2, 2026';

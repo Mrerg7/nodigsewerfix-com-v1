@@ -1,11 +1,5 @@
 ---
-import { ACQUISITION_MAILTO, DOMAIN_ASKING_PRICE } from '../config/site';
-
-const formattedPrice = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-}).format(DOMAIN_ASKING_PRICE);
+import { ACQUISITION_MAILTO } from '../config/site';
 ---
 
 <div
@@ -16,7 +10,7 @@ const formattedPrice = new Intl.NumberFormat('en-US', {
     <div class="min-w-0 flex-1">
       <div class="text-[10px] uppercase tracking-[1.5px] text-teal-400 font-bold">Domain for sale</div>
       <div class="text-white font-semibold text-sm truncate domain-name">
-        nodigsewerfix.com &middot; {formattedPrice}
+        nodigsewerfix.com &middot; Serious offers considered
       </div>
     </div>
     <a

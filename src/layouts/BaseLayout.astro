@@ -9,7 +9,7 @@ import '@fontsource/space-grotesk/latin-500.css';
 import '@fontsource/space-grotesk/latin-600.css';
 import '@fontsource/space-grotesk/latin-700.css';
 import { getCollection } from 'astro:content';
-import { SITE, OG_IMAGE, ACQUISITION_MAILTO, DOMAIN_OFFER } from '../config/site';
+import { SITE, OG_IMAGE } from '../config/site';
 
 interface Props {
   title?: string;
@@ -28,9 +28,6 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const publishedDate = '2026-07-02';
 const modifiedDate = '2026-09-24';
-const priceValidUntil = new Date();
-priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
-const priceValidUntilISO = priceValidUntil.toISOString().split('T')[0];
 
 const faqs = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
 
@@ -59,64 +56,13 @@ const structuredData = {
       inLanguage: 'en-US',
     },
     {
-      '@type': 'Product',
-      '@id': `${SITE.rootUrl}#product`,
+      '@type': 'Thing',
+      '@id': `${SITE.rootUrl}#domain`,
       name: 'nodigsewerfix.com Premium Domain Name',
       description:
-        'Exact-match .com domain for trenchless sewer repair, CIPP pipe lining, and no-dig sewer fix companies. Available for acquisition.',
+        'Exact-match .com domain for trenchless sewer repair, CIPP pipe lining, and no-dig sewer fix companies. Available for acquisition. Serious offers considered.',
       url: SITE.rootUrl,
       image: [ogImage],
-      category: 'Premium Domain Name',
-      brand: {
-        '@type': 'Brand',
-        name: 'nodigsewerfix.com',
-      },
-      offers: {
-        '@type': 'Offer',
-        url: ACQUISITION_MAILTO,
-        price: DOMAIN_OFFER.price,
-        priceCurrency: DOMAIN_OFFER.priceCurrency,
-        priceValidUntil: priceValidUntilISO,
-        availability: DOMAIN_OFFER.availability,
-        itemCondition: DOMAIN_OFFER.itemCondition,
-        seller: {
-          '@type': 'Organization',
-          name: SITE.name,
-          email: SITE.email,
-        },
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'US',
-          },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 2,
-              unitCode: 'DAY',
-            },
-            transitTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 0,
-              unitCode: 'DAY',
-            },
-          },
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '0',
-            currency: 'USD',
-          },
-        },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          applicableCountry: 'US',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-        },
-      },
     },
     {
       '@type': 'Organization',
